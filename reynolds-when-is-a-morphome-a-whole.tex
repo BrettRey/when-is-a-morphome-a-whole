@@ -1,0 +1,474 @@
+\documentclass[11pt]{article}
+\input{../../../.house-style/preamble.tex}
+\usepackage{tabularx}
+
+\newcommand{\phenleq}{\mathrel{\leq_{\mathrm{phen}}}}
+\newcommand{\methleq}{\mathrel{\leq_{\mathrm{meth}}}}
+\newcommand{\theoryleq}{\mathrel{\leq_{\mathrm{theory}}}}
+\newcommand{\instleq}{\mathrel{\leq_{\mathrm{inst}}}}
+\newcommand{\fusion}{\mathbin{\sqcup}}
+\newcommand{\overlap}{\operatorname{overlap}}
+\newcommand{\adj}{\operatorname{adj}}
+
+\title{When Is a Morphome a Whole? Stabilized Fusion and the English Past Participle}
+\author{Brett Reynolds \orcidlink{0000-0003-0073-7195}\\
+\small Humber Polytechnic \& University of Toronto\\
+\small Working Notes}
+\date{2 July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The English past participle is Aronoff's original morphome case: perfect and passive functions share a morphological form without reducing to one syntactic or semantic feature. That makes it a useful test for a broader question in morphome theory: when is an unnatural bundle a real unit rather than an analyst's bookkeeping device? This paper proposes \term{stabilized fusion} as the answer. A bundle counts as a whole only when its joint category model supports held-out projection better than its components considered separately, and when that predictive advantage is tied to independently identified stabilizing mechanisms.
+
+The formal apparatus is deliberately modest: typed relations keep constituency, selection, realization, derivational adjacency, and institutional inclusion apart; the substantive claim comes from the formal / recognized / stabilized distinction. The English participle illustrates the criterion, while cross-linguistic comparison is recast as a diagnostics matrix rather than as a claim that four Indo-European languages prove the result. A Universal Dependencies pilot shows why the caution matters: narrowed participial diagnostics exhibit branch-level descriptive compression, but weak treebank holdout blocks a stabilized-fusion claim. The upshot is a measurable criterion for morphomic unithood, not a replacement for HPSG, SBCG, or morphome theory.
+\end{abstract}
+
+\section{A morphome puzzle about parts}
+\label{sec:puzzle}
+
+Three sentences, all using the phrase \enquote{is part of}:
+
+\ea\label{ex:puzzle}
+\ea \textit{The head is part of the phrase.}
+\ex \textit{Perfect marking is part of the past participle.}
+\ex \textit{Phonology is part of linguistics.}
+\z
+\z
+
+The first looks straightforward: the head child is a constituent of the phrase that contains it. Standard part-whole.
+
+The second is more curious. Perfect marking isn't a piece of the form \mention{written}; the form \mention{written} doesn't contain perfect marking the way a phrase contains a head. What's going on is that perfect \mention{have} \term{selects} a past participle as its complement. Selection isn't constitution.
+
+The third differs again. Phonology is institutionally part of linguistics in the sense that linguistics departments host phonologists, journals reach phonological audiences, and a degree in linguistics typically includes phonological training. This isn't constituency or selection. It's something else: institutional inclusion, with its own kind of cohesion.
+
+One phrase, \enquote{is part of}, is doing the work of several distinct relations. Tree-style pictures of grammar and discipline reinforce the conflation, since trees only have one part-relation.
+
+The morphome literature makes the sharper version of the problem unavoidable. Aronoff's English participle morphome bundles perfect and passive realization in one morphological function \citep{aronoff1994morphology}; Romance morphomes persist and sometimes become productive despite lacking transparent syntactic or semantic unity \citep{maiden2018romanceVerb,maiden2021morphome}; Herce's typological survey shows that such structures aren't a Romance curiosity \citep{herce2023typological}. The question isn't only which relation is being invoked. The harder question is when the bundle is a real projectible unit.
+
+The proposal here is to keep the relations apart, give each its proper structure, and ask a further question that relation-typing doesn't by itself answer: when does a bundle of relations earn the title \term{whole}? Not every formal sum is a real one. Some bundles are stabilized by mechanisms and support inferential projection; others are merely names of convenience. The framework supplies a criterion for telling which is which.
+
+Section~\ref{sec:participle} walks through the English past participle as a guide-case, since the same form links several distinct relations. Section~\ref{sec:morphomes} locates the argument in the morphome literature. Section~\ref{sec:relations} names six relations and the lens architecture for keeping them straight.
+
+Section~\ref{sec:formal} introduces the formal scaffold (preorders, equivalence, fusion) and the stabilized-fusion criterion drawn from Boyd's homeostatic property cluster theory. Section~\ref{sec:fracture} turns the cross-linguistic comparison into a projectibility test. Section~\ref{sec:predecessors} positions the framework relative to Fine, GPSG, HPSG, SBCG, and morphome theory, and Section~\ref{sec:close} closes with what's open.
+
+\section{The English past participle and what holds it together}
+\label{sec:participle}
+
+The past participle is a familiar handle, and the cluster of facts it summarizes is unusually rich. Take the verb \mention{write}. Its past participle is \mention{written}. That form shows up in five environments and is barred from a sixth set.
+
+\ea\label{ex:perfect}
+\textit{Kim has written the report.}
+\z
+
+\noindent The auxiliary \mention{have} selects a past-participial complement; the result is the perfect.
+
+\ea\label{ex:passive}
+\textit{The report was written by Kim.}
+\z
+
+\noindent Passive \mention{be} (and the more colloquial \mention{get}) selects past-participial complements too. \mention{Was written} is the passive counterpart of \mention{wrote}, with the patient promoted to subject.
+
+\ea\label{ex:reduced}
+\ea \textit{the report written by Kim}
+\ex \textit{the people interviewed by the police}
+\z
+\z
+
+\noindent A past-participial clause can function as post-head modifier in NP. The clause isn't a finite relative with material deleted; it's its own non-finite clause type.
+
+\ea\label{ex:supplementary}
+\ea \textit{Born in Montreal, she later moved to Toronto.}
+\ex \textit{The work finished, they went home.}
+\z
+\z
+
+\noindent Past-participial clauses appear in more than one supplement type. \mention{Born in Montreal} is a subjectless supplement whose understood subject is supplied by the matrix clause. \mention{The work finished} is an absolute clause with its own subject, \mention{the work}.
+
+\ea\label{ex:object-pred}
+\textit{They had the car repaired.}
+\z
+
+\noindent The past participle can be an object predicative in complex-transitive patterns.
+
+What \mention{written} won't do:
+
+\ea\label{ex:bars}
+\ea[*]{\ungram{\textit{She written the report.}}}
+\ex[*]{\ungram{\textit{She may written it.}}}
+\ex[*]{\ungram{\textit{I want to written.}}}
+\ex[*]{\ungram{\textit{Did she written it?}}}
+\ex[*]{\ungram{\textit{Written the door!}}}
+\z
+\z
+
+\noindent No finite tense, no agreement, no slot after a modal or after infinitival \mention{to}, no slot after the auxiliary \mention{do}, no imperative use.
+
+That's the diagnostic profile. From \enquote{this is a past participle} you can predict where it'll appear and where it won't. The useful projection is cross-diagnostic: in ordinary English cases, a form selected by perfect \mention{have} is also expected to be available in passive and resultative participial clauses, to head non-finite modifiers, and to be barred from finite, modal, \mention{do}, \mention{to}, and imperative slots unless an independently named construction blocks it. A factored account can list each fact. The category earns its keep when observed diagnostics make unobserved diagnostics predictable.
+
+The substantive question is what's holding the bundle together. Are perfect marking, passive voice, and post-head modifiers all literally parts of the past participle? They aren't.
+
+Perfect \mention{have} selects a past-participial verb form (selection isn't constitution). Passive \mention{be} selects one too. A past-participial clause can realize a function in its environment, such as post-head modifier in NP or predicative complement of \mention{be}; the function belongs to the constructional environment, not to a literal part of the form.
+
+The related deverbal adjective is yet another category, sharing surface form but separate in distribution. A category that some textbooks call \enquote{the past participle} is doing several jobs at once, each describable as a different kind of relation. Section~\ref{sec:relations} gives those relations names.
+
+\section{Morphomes and the unithood question}
+\label{sec:morphomes}
+
+The empirical territory is familiar. Aronoff introduced the term \term{morphome} for a purely morphological function that sits between morphosyntax and phonology \citep{aronoff1994morphology}. His English example is the form sometimes called the past or perfect participle: passive and perfect are distinct syntactic elements, but their realization on the verb is routed through the same morphological function. The auxiliary still distinguishes the constructions, but the verb form itself doesn't; \mention{written} appears in both \mention{has written} and \mention{was written}.
+
+The later Romance literature turns that observation into a diachronic problem. Morphomic patterns can persist after their original phonological or functional conditioning has disappeared; some become templates for later analogical change \citep{maiden2018romanceVerb}. Morphome theory already asks whether an apparently unnatural distribution is a genuine grammatical unit or an analyst's way of abbreviating several facts. Maiden's review of the field is especially useful here because it treats systematicity and predictiveness as historically acquired properties of morphomes rather than as automatic features of anything called a morphome \citep{maiden2021morphome}.
+
+Herce's cross-linguistic survey changes the evidential situation. It reports a database of 120 morphomes across 79 languages, with structures decomposed into logically independent axes of variation \citep[ch.~4 and appendix]{herce2023typological}. That material is exactly what this paper needs: not a four-language illustration clustered inside Indo-European, but a family-stratified source for asking whether a bundle projects beyond its parts. Esher's Romance perfects make the same point in miniature: morphomic recurrence matters because it can make other paradigm cells predictable \citep{esher2015morphomesPredictability}.
+
+Bonami's account of periphrasis supplies the neighbouring formal contrast. Periphrases are multi-word expressions that fill inflectional paradigm cells, and their pieces are linked by grammatical function rather than by ordinary phrase-structural composition \citep{bonami2015periphrasis}. That contrast is close to the formal-vs-recognized side of this account. The missing third grade is stabilization: when does a licensed or recognized paradigm-filling pattern support projection enough to count as a real whole?
+
+The answer is deliberately narrow. A morphome is a \term{stabilized fusion} when a joint category model predicts held-out diagnostics better than a model that factors the components apart, and when that predictive advantage can be connected to independently identified mechanisms. Without the predictive advantage, the bundle is a useful name. With it, the bundle is doing grammatical work.
+
+\section{Typed relations and lens-relativity}
+\label{sec:relations}
+
+Six relations are worth keeping apart. Two of them are mereological in the strict sense; four aren't, and conflating them with parthood is what gives tree-style pictures their false simplicity.
+
+\subsection{Two mereological relations}
+
+The first, \term{component-of}, is the part-whole relation proper. Three sub-readings need separating.
+
+\term{Constituent componenthood} is what classical syntactic mereology gives us: a syntactic child is a part of its phrase. \mention{The cat} is a constituent of \mention{The cat sat on the mat}. The head child is a privileged constituent: it determines the syntactic category of the phrase.
+
+\term{Profile-inclusion} is what we get at the meta level. The phenomena one subfield treats are included in those of another's; a discipline's methods are included in the methods used by a department housing it.
+
+\term{Quasi-mereological inclusion} is institutional, not metaphysical. A department has subdivisions; they're parts of it in an ordering sense (\enquote{the syntax group is part of the linguistics department}) without being constituents the way a child is part of a phrase.
+
+In each reading, $\leq$ is formally an ordering relation, and we'll want it indexed to a \term{lens} (the standpoint we're adopting). $\leq_\ell$ is the component-of relation under lens $\ell$. The substantive interpretation depends on the lens and on the domain of objects we're ordering. The framework calls all three readings parthood by extension, since the formal apparatus is shared, but the readings aren't interchangeable.
+
+The second mereological relation is \term{overlap}: $x$ and $y$ share a part. We'll define it precisely once we have the formal scaffold (\S\ref{sec:formal}). Overlap matters because non-tree pictures of grammar and discipline are pervasive, and the framework needs to talk about shared parts without reducing them to identity or to inclusion.
+
+\subsection{Four relations that aren't parthood}
+
+The first non-parthood relation is \term{selected-by}. A construction $Y$ selects a form $X$ as its complement, specifier, or whatever role the schema names. Perfect \mention{have} selects past participle. Passive \mention{be} selects past participle. A modal selects the plain form. Infinitival \mention{to} selects the plain form. Selection licenses occurrence; it doesn't make the licensed form a constituent of the licenser.
+
+The second is \term{realizes}. A construction or clause realizes a function $Y$ in its environment. A perfect construction with \mention{have} plus a participial complement realizes perfect marking. A past-participial clause realizes a post-head modifier function in NP. The participial form participates in those realizations, but the function belongs to the constructional environment, not to a literal part of the form.
+
+The third is \term{stabilizes}. A causal mechanism $M$ maintains a cluster $C$. Acquisition stabilizes a grammatical category by training new speakers to expect its profile. Frequency-driven entrenchment stabilizes high-frequency forms as chunks. Institutional transmission stabilizes a discipline by reproducing it across generations of researchers. Stabilization is causal maintenance, not constitution. The cluster's components aren't parts of the mechanism.
+
+The fourth is \term{institutionally-contained-in}. A subfield is organized under a discipline; that's the $\leq_{\mathrm{inst}}$ lens. We're calling it parthood by ordering analogy, since the relation is reflexive and transitive. It's mereological in the quasi-mereological sense above, not in the sense of constituency.
+
+I use \term{typed} in the type-theoretic sense: expressions are assigned types that determine which combinations are well formed \citep[ch.~11]{pierce2002types}. Here, each relation specifies the sorts of objects it can relate, so a cross-sort expression is ill-formed rather than merely false.
+
+The point of the typology is straightforward. Tree-style accounts treat \enquote{X is part of Y} as a single relation, then discover that linguistic data fits trees badly. A typed account separates the relations and finds that each behaves more orderly than the conflation suggested.
+
+The past participle is one cluster of relations: selected by perfect \mention{have}, selected by passive \mention{be} or \mention{get}, heading past-participial clauses, participating in constructions that realize perfect, voice-related, or modifier functions, and standing in derivational adjacency to deverbal adjectives. None of these is parthood. The category label \term{past participle} tracks the convergence of all of them.
+
+This also gives the framework a built-in guard against the familiar \term{mereological fallacy}: attributing to a part, relation, or diagnostic what belongs only to a whole bearer, practice, or analyst \citep{bennettHacker2003}. Speakers and analysts use a category label to project observed diagnostics onto unobserved ones; an auxiliary selects a complement; a clause realizes a modifier function. But perfect marking isn't literally a part of the participial form, and a subfield doesn't inherit every property of the discipline that contains it. The typed vocabulary keeps each attribution at the level where it holds.
+
+\subsection{Lenses and many-sortedness}
+
+The framework is many-sorted: each application domain $D$ has its own sorted universe $U^D$ and its own lens set $L^D$. Meta-level applications use $U^{\mathrm{meta}}$, with lenses such as phenomena, methods, theory, and institutions. Object-level applications use $U^{\mathrm{obj}}$, with lenses appropriate to the case; the past participle uses perfect marking, voice, non-finiteness, and derivational identity.
+
+The formal machinery is shared; the relata aren't freely interchangeable across sorts. \enquote{Past participle $\leq_{\mathrm{phen}}$ corpus linguistics} isn't a coherent claim, because the two relata inhabit different sorted universes. Keeping the sorts straight is part of what makes the framework typed.
+
+\subsection{The object being fused}
+
+In the object-level case, the relata are language-local diagnostic profiles of form categories and constructions, not tokens, meanings, or clause functions. Let $B_L$ be the bearers in language $L$: form categories such as English \term{past participle}, constructions such as perfect \mention{have}+participle, and neighbouring categories such as deverbal adjective. Let $D_L$ be typed diagnostic coordinates: selection, realization, modification, adjacency, and barred environments. For a bearer $b$, $\pi(b)$ is its partial diagnostic profile.
+
+The preorder used below is coordinate-wise information inclusion. Under lens $\ell$, $p \leq_\ell q$ when $q$ preserves every coordinate value that $p$ fixes for that lens. Unknown values aren't evidence of inclusion; they're no claim. So a fusion is a least compatible profile containing the fixed coordinates of two profiles, when such a profile exists. It's not a physical sum, not a syntactic constituent, and not a licence to merge categories across sorts.
+
+For English, the candidate whole is $\pi(\mathrm{PastPart}_{\mathrm{en}})$: selected by perfect \mention{have}, selected by passive \mention{be}/\mention{get}, able to head past-participial clauses, barred from finite/modal/\mention{do}/\mention{to}/imperative environments, and adjacent to deverbal adjectives. The typed apparatus earns its keep only if those coordinates are compatible enough to form a formal join and projectible enough to beat a factored model. If they join formally but fail held-out projection, the verdict is formal or recognized fusion, not stabilized fusion.
+
+\section{The formal scaffold and stabilized fusion}
+\label{sec:formal}
+
+Each concept here gets a plain-language gloss before its symbol.
+
+\subsection{Preorders, equivalence, identity}
+
+A \term{preorder} on a set is a relation that's reflexive (everything is in the relation to itself) and transitive (if $a$ is in the relation to $b$ and $b$ to $c$, then $a$ to $c$). Numbers under $\leq$ are a preorder; so is the subset relation on sets; so is the part-of relation, on the right interpretation. Formally, for each lens $\ell$:
+
+\begin{enumerate}
+  \item Reflexive: $x \leq_\ell x$
+  \item Transitive: $x \leq_\ell y \wedge y \leq_\ell z \rightarrow x \leq_\ell z$
+\end{enumerate}
+
+A standard partial order would also be \term{antisymmetric}: $x \leq y$ and $y \leq x$ together force $x = y$. Here the proposal departs from Fine's pluralist theory of part. Fine argues that many different part relations can be unified under a general part relation, and treats antisymmetry of that general relation as a coherence test \citep{fine2010part}. This framework isn't trying to recover one general parthood relation. It models lens-relative diagnostic inclusion, where mutual inclusion under one lens can hold without identity.
+
+The framework drops antisymmetry on purpose. Two subfields can share their phenomena without being the same subfield: experimental semantics and corpus semantics both treat meaning, reference, and quantification, but they differ in methods. With antisymmetry on the bundle preorder, $\leq_{\mathrm{phen}}$ would identify them, which is the wrong verdict. At the object level, the same point applies to morphomic diagnostics: two forms or constructions can match under one diagnostic lens while differing under another.
+
+What we want is \term{lens-equivalence}, written $x \equiv_\ell y$, which holds when $x \leq_\ell y$ and $y \leq_\ell x$. The quotient $U^D / {\equiv_\ell}$ is a partial order in the strict sense; lens-equivalence is the equivalence relation that makes it one.
+
+Identity, in this framework, is model-relative. Relative to a chosen lens set $L$, $x$ and $y$ are \term{model indistinguishable} when $x \equiv_\ell y$ for every $\ell \in L$. Model indistinguishability isn't metaphysical identity. Two objects could be model indistinguishable under our four lenses and still differ historically, causally, or materially in ways the lenses don't track. The framework's identity claims are modest: identity at the descriptive resolution of the model, no stronger.
+
+\subsection{Overlap and fusion}
+
+Two objects \term{overlap} under a lens when they share a non-null part:
+
+\[
+  \overlap_\ell(x,y) \iff \exists z \, (z \neq \bot \wedge z \leq_\ell x \wedge z \leq_\ell y).
+\]
+
+The non-null restriction prevents trivial overlap via a bottom object. If $\bot$ is part of everything, then any two things share $\bot$ and overlap trivially. Restricting $z$ to be non-null says: they share something substantive.
+
+A \term{fusion} of $x$ and $y$ under $\ell$ is a least upper bound, when one exists. Formally, $x \fusion_\ell y$ is some $z$ such that $x \leq_\ell z$, $y \leq_\ell z$, and any other upper bound $z'$ has $z \leq_\ell z'$. In a preorder, uniqueness is up to lens-equivalence rather than absolute uniqueness (any two least upper bounds are $\equiv_\ell$ to each other). So $x \fusion_\ell y$ should be read as a fusion of $x$ and $y$ in the quotient $U^D / {\equiv_\ell}$. Joins need not exist; fusions are local.
+
+\subsection{Three flavours of fusion}
+
+A formal fusion can exist for almost any pair. The framework cares about a stronger notion. Three levels need separating.
+
+A \term{formal fusion} is one whose least upper bound exists under $\ell$. That's a mathematical fact about the order; it doesn't yet make the bundle a real whole.
+
+A \term{recognized fusion} is one that speakers or researchers have a name or practice for. \mention{Computational sociophonetics} is a recognized fusion; so is \mention{the past participle}. Recognition is a sociological fact about the field or the speech community, on top of the formal one.
+
+A \term{stabilized fusion} is one maintained by identifiable mechanisms in a way that supports inferential projection beyond the components. Recognition without stabilization gives us a label of convenience; stabilization supplies the substantive whole-criterion: the kind of internal cohesion that makes the bundle behave like a real entity, not just an abbreviation.
+
+\subsection{Projectibility and HPC theory}
+
+A category is \term{projectible} when knowing membership lets you predict facts you didn't already check. \enquote{This nut is a Brazil nut} projects to predictions about taste, fat content, and food allergies. \enquote{This is a past participle} projects to predictions about which auxiliaries select it and which environments host it. Projection is the specific form of induction that natural-kind labels underwrite: knowing one property gives evidence about others, because the cluster behind the label is held together by something that ties the properties to one another.
+
+The reason projection works for some categories and fails for others is a theoretical question that Richard Boyd's \term{homeostatic property cluster} (HPC) theory addresses \citep{boyd1999}. Some categories aren't held together by a defining essence (water as $\mathrm{H_2O}$, the textbook case) but by a cluster of correlated properties maintained by causal mechanisms.
+
+Biological species are the paradigm: a species' members share a profile of features (anatomical, behavioural, ecological) without any one feature being necessary or sufficient for membership. The mechanisms maintaining the cluster (interbreeding, shared developmental constraints, ecological niche) supply the homeostasis: perturbations to one feature get pulled back toward the cluster centre because the others are still in place. The cluster supports projection because the mechanisms keep its members similar in many ways at once.
+
+Grammatical categories work the same way. The English past participle isn't defined by a single property. It's a cluster of correlated diagnostic facts (selection by perfect \mention{have}, by passive \mention{be} or \mention{get}, headship in past-participial clauses, the bars on tense and agreement) maintained by mechanisms that the next subsection names.
+
+The stabilized-fusion criterion can now be stated. A formal fusion $x \fusion_\ell y$ counts as a stabilized fusion when (1) the bundle is maintained by identifiable mechanisms, and (2) it supports projection beyond what its components separately support. The HPC machinery supplies the substance of (1) and the empirical content of (2).
+
+\subsection{Five stabilization schemas}
+
+Five schemas can maintain stabilized fusions. Table~\ref{tab:schemas} lays them out for grammatical categories.
+
+The five are a working inventory of maintenance regimes a bundle of bearers can draw on under ordinary conditions: repeated transfer of the bundle to new bearers (acquisition), within-bearer routinization as a cognitive chunk (entrenchment), inter-bearer alignment in interaction (coordination), inter-generational reproduction through institutional infrastructure (transmission), and a recurrent function that gives the bundle a reason to persist when the other four are weak (functional anchoring). The list makes no claim to metaphysical exhaustiveness. Particular bundles lean on subsets, and the framework doesn't require all five.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+Schema & Grammatical-category instance \\
+\midrule
+Acquisition & Children learn form-function patterns as packages, with overgeneralization as a diagnostic \\
+Entrenchment & High-frequency forms routinize into chunks \citep{bybee2010} \\
+Coordination & Speakers converge on usable forms in interaction \\
+Transmission & Speech-community continuity reproduces the cluster across generations \citep{bybee2001} \\
+Functional anchoring & The bundle persists despite weak frequency or learnability because its components jointly solve a recurrent problem the parts can't solve separately \\
+\bottomrule
+\end{tabularx}
+\caption{Stabilization schemas for object-level grammatical categories.}
+\label{tab:schemas}
+\end{table}
+
+Functional anchoring is the schema most exposed to circularity, since one can always tell a story after the fact about what problem a persisting bundle solves. The framework requires that the recurrent problem be statable independently of observing the bundle, from cross-construction comparison: a problem identifiable before checking whether any particular bundle persists.
+
+Compact non-finite forms package events as result-states and modifier-eligible arguments without committing to finite tense; that gap in what finite forms can do is identifiable across constructions, and the past-participle bundle is one of the things that fills it. When the \enquote{recurrent problem} has to be retrofitted after observing the bundle, functional anchoring isn't operating; some other schema is doing the work, or none is.
+
+Applied to bundles, the criterion runs as follows. A bundle of relations counts as a stabilized fusion just when at least some of these schemas operate non-trivially on it, in a way that underwrites the bundle's projection beyond its individual components. \enquote{Non-trivially} can be cashed out counterfactually: a schema operates non-trivially on bundle $B$ when removing the schema's instantiation predicts measurable loss of projectibility for at least one diagnostic of $B$.
+
+The test is whether the bundle's behaviour as a kind would degrade when the schema goes missing, not just whether some trajectory and some community of users exist (those are trivially present for anything we can name). The schemas explain projection rather than being explanatory in their own right: they pick out which bundles actually project, and stabilized fusion is what a category, in this framework, is for.
+
+\subsection{Stabilized sub-bundle}
+
+The bundle relation needs an analogue at the stabilized level. A bundle $S_1$ is a \term{stabilized sub-bundle} of $S_2$ under lens $\ell$, written $S_1 \leq^{\mathrm{stab}}_\ell S_2$, when (i) $S_1 \leq_\ell S_2$ at the formal-fusion level and (ii) the homeostatic mechanisms maintaining $S_2$ as a stabilized whole also maintain $S_1$ as a coherent sub-bundle inside $S_2$.
+
+Acquisition routines reproduce $S_1$ as a package alongside $S_2$; entrenchment and coordination operate on $S_1$'s components together; transmission carries $S_1$ as part of $S_2$'s carrier infrastructure. The first conjunct is formal; the second is the substantive criterion.
+
+Without the second, $S_1 \leq_\ell S_2$ is only formal-fusion-level parthood. The threshold for the second clause is the same as for stabilized fusion in \S\ref{sec:formal}: at least some schemas have to extend non-trivially from $S_2$ to $S_1$, with the same counterfactual cash-out. Which schemas extend, and how many, is empirical for each case; the framework doesn't impose a fixed fraction.
+
+The same template generalizes to object-level cases: a sub-cluster of a stabilized category counts as a stabilized sub-cluster only when the maintaining mechanisms cover both. Grammatical sub-categories that the mechanisms don't reproduce as packages tend to dissolve over time, even when their formal definition holds.
+
+\subsection{Adjacency}
+
+Some clusters aren't included in one another but interact systematically. Phonology and morphology aren't parts of each other, but they cue and constrain each other constantly. The framework uses $\adj(x, y)$ for this family of relations. It's a typology of non-mereological connections rather than a single algebraic relation; each sub-type has its own pattern of constraints, and what they share is one minimal axiom: $\adj_t(x, y)$ excludes $\leq_\ell$-containment under the relevant lens (you aren't adjacent to something you're a part of). Beyond that, the five sub-types worth distinguishing are these.
+
+\term{Interface adjacency} covers standard grammar interfaces, including phonology--morphology, syntax--semantics, and semantics--pragmatics (cf.\ parallel-architecture views, \textcite{jackendoff2002}).
+
+\term{Derivational adjacency} holds when one form is derived from another by a productive process. Past participle and deverbal adjective stand in derivational adjacency: the deverbal adjective is derived from the participial stem.
+
+\term{Form-sharing adjacency} holds when the same surface form realizes distinct categories under separate lenses. Past participle and deverbal adjective also stand in form-sharing adjacency, since (in English) they often share spelling and phonology.
+
+\term{Institutional adjacency} holds between neighbouring fields with shared venues, training pipelines, or evaluation routines.
+
+\term{Mechanistic adjacency} is the strongest type: each side helps maintain the other through identifiable mechanisms. Calling something mechanistic adjacency is a stronger claim than calling it interface adjacency, and the framework requires the mechanisms to be statable. Bidirectionality is supplied by the mechanism, not by the relation symbol.
+
+When the type matters, $\adj_t(x,y)$ marks it explicitly; bare $\adj(x,y)$ leaves the type underspecified.
+
+\section{The cross-linguistic test: measuring projection}
+\label{sec:fracture}
+
+The framework now has enough vocabulary for an empirical test. The English past-participle cluster bundles selection by perfect \mention{have}, selection by passive \mention{be}/\mention{get}, headship in past-participial clauses, and adjacency to the deverbal-adjective category. Whether other languages bundle the same set is the question, but it can't be answered by asking whether they \enquote{have past participles}. That would project an English descriptive category outward.
+
+\textcite{haspelmath2010} cautions against treating language-specific descriptive categories as cross-linguistically uniform. The comparison here starts from an English descriptive category and decomposes it into independently recognizable functions: perfect marking, passive marking, non-finite modification, and deverbal-adjective derivation. Each is itself a comparative concept in Haspelmath's sense, an analyst-defined cross-linguistic term, not a category guaranteed to live in any particular language. The cross-linguistic question isn't whether other languages have past participles, but whether these functions are bundled by one form, split across several forms, or organized by different constructions.
+
+The framework's claim then takes a careful shape. The schemas of \S\ref{sec:formal} (acquisition, entrenchment, coordination, transmission, functional anchoring) are typologically recurrent regimes, not cross-linguistic categories. They operate locally on each language's own bundle, with the concrete mechanisms (which auxiliary, which morphology, which acquisition cues) being language-particular even when the schema-shape is the same. The apparent cross-linguistic claim is that the same kinds of mechanism types appear in language after language; the bundles those mechanisms stabilize are themselves language-particular.
+
+Table~\ref{tab:fracture} is only an exposition table. It shows how the coding would look for four familiar Indo-European cases. It isn't an inferential sample, since inheritance and contact are obvious confounds. The inferential sample should be drawn from Herce's database, stratified by family and by source quality \citep{herce2023typological}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}l X X X@{}}
+\toprule
+Language & Perfect/passive bundling & Modifier/adjectival seam & Evidential role here \\
+\midrule
+English & Perfect and passive use the same participial verb form & Deverbal adjectives often share surface form with the participle & Guide case \\
+German & Verbal cluster uses \olang{Partizip~II}, with auxiliary choice doing part of the work & Agreement and position expose a participial/adjectival seam; the \olang{sein}-passive boundary is contested & Exposition only \\
+French & Verbal cluster largely preserved in \olang{participe passé} & Agreement makes some seams visible, especially around modifier position and auxiliary environment & Exposition only \\
+Modern Greek & Perfect formation uses an invariant non-finite form after \olang{echo}; ordinary passives are finite mediopassive & \olang{-menos} belongs to a separate agreeing participial/adjectival zone with internal target/result distinctions & Cautionary exposition only \\
+\bottomrule
+\end{tabularx}
+\caption{Expository coding for the English past-participle bundle. The table illustrates the diagnostics; it doesn't yet support a typological inference.}
+\label{tab:fracture}
+\end{table}
+
+German \olang{Partizip~II} is useful because it resists a clean slogan. Perfects use \olang{haben} or \olang{sein}; eventive passives and stative/adjectival passives differ in auxiliary and interpretation; and pre-nominal extended modifiers such as \olang{der von Maria gelesene Roman} carry adjectival agreement. Agreement and position reveal a seam, but they don't by themselves settle the category boundary.
+
+Work on German adjectival passives treats the \olang{sein}+participle zone as a contested hybrid where syntax, semantics, and pragmatics all matter \citep{maienborn2016adverbial}. French \olang{participe passé} likewise preserves much of the verbal bundle while making agreement and modifier-position seams visible.
+
+Modern Greek is even more dangerous if overcompressed. Reference grammars treat the perfect construction with \olang{echo} as involving an invariant non-finite form, often discussed as \olang{aparemfato}, not as a straightforward English-style participle \citep{holton2012greek}. Ordinary passives are finite mediopassive, so the English perfect/passive participle bundle is already fractured. The agreeing \olang{-menos} forms belong to a participial/adjectival zone, where the Greek literature distinguishes target-state and resultant-state uses \citep{anagnostopoulou2003participles,alexiadouAnagnostopoulou2008structuring}. Greek should be used as a warning about identification decisions, not as an easy confirmation.
+
+The actual test is a languages-by-diagnostics matrix. Rows are language-specific form categories or constructions. Columns are diagnostics such as perfect selection, passive selection, non-finite clause headhood, attributive modification, predicative/adjectival use, agreement behaviour, agent-phrase compatibility, degree modification, negative derivation, auxiliary choice, and diachronic productivity.
+
+Perfect selection means that an auxiliary, result-state, or tense-aspect construction selects a non-finite form; it need not involve an English-style \mention{have}. Passive-like selection means that a voice-changing construction suppresses or demotes an agent and promotes or highlights the patient, whether the language uses an auxiliary, morphology, or both. Non-finite modification means that the form heads a dependent modifier without finite tense/person anchoring. The adjectival seam is coded by lexical-adjective behaviour: degree modification, negative prefixation, predicative and attributive positions, result-state readings, agent-phrase compatibility, tense-aspect modifiers, and argument-structure retention.
+
+These are pre-UD comparative diagnostics. UD features and dependency labels are only noisy annotation proxies for them. The primary projection target in this paper is analyst projection: does knowing a form's value on some diagnostics let the analyst predict its value on held-out diagnostics? Learner projection and diachronic persistence are important, but they're separate consumers of the category label and shouldn't be silently folded into one measure.
+
+The model comparison is simple in shape. A \term{bundled model} treats the candidate morphome as a latent unit and asks whether the diagnostics cohere. A \term{factored model} treats perfect marking, voice, non-finiteness, and adjectivalization as independent components. A stabilized fusion earns empirical support when the bundled model predicts held-out diagnostics better than the factored model, and when the advantage is attributable to a mechanism rather than to inheritance, contact, or accidental homophony. Bayesian latent-class models, implicational-hierarchy models, or even a transparent held-out accuracy comparison would all serve the same conceptual role.
+
+\subsection{A Universal Dependencies pilot}
+
+As a design check, I ran a deliberately narrow pilot on local Universal Dependencies corpora \citep{demarneffe2021universal}. The pilot is an annotation-scheme stress test, not typological evidence. UD tags are comparative annotation decisions made under treebank-specific constraints, rather than raw facts about language categories. The pilot asks a weaker question than the Herce matrix: after separating corpus and annotation climate from the diagnostic profile itself, does any participial signal survive well enough for one annotation proxy to predict another in held-out data?
+
+The observation model was:
+\[
+  \text{observed diagnostic profile}
+  =
+  \text{latent projectible profile}
+  +
+  \text{corpus/annotation climate}.
+\]
+The modelling unit was lemma by treebank, not token. Tokens estimate diagnostic rates inside a unit; they don't supply independent cross-linguistic evidence. The inventory pass scanned 59 UD treebanks, 11,244,915 tokens, and 452,602 participial candidates. It classified 22 treebanks as primary, 20 as secondary, six as control-only, and 11 as not usable for the pilot.
+
+The first fake-data gate failed: a row-level bundled model could recover a true latent bundle and reject a factored null, but it was still fooled by treebank and branch annotation-artifact worlds. The second gate added aggregate treebank and branch diagnostic-climate controls, then tested only the row-level co-occurrence left over that climate. That gate recovered the true-bundle simulation, rejected the factored simulation, and resisted both treebank and branch artifact simulations. That licenses the pilot below, but only as a descriptive screen.
+
+The diagnostic set was then narrowed. I left passive channels outside the first screen because \texttt{Voice=Pass}, \texttt{aux:pass}, and \texttt{nsubj:pass} are too easily circular under UD annotation. That brackets Aronoff's motivating perfect/passive bundle rather than settling it.
+
+Passive returns only after a non-circular diagnostic is coded: voice morphology, agent-phrase compatibility, argument-structure alternation, passive auxiliaries, and subject-role diagnostics have to be separated, and no channel can be used to predict itself. A focused audit left two usable targets for the first screen: clausal-modifier use (\texttt{acl}) and a non-passive auxiliary-link channel. The latter excludes passive auxiliaries rather than using them to prove passive/projective structure.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}lrr@{}}
+\toprule
+Held-out split & \texttt{acl} mean gain & non-passive \texttt{aux} mean gain \\
+\midrule
+Primary treebanks, branch holdout & 0.0125 & 0.0159 \\
+Primary treebanks, top five lemmas removed & 0.0081 & 0.0155 \\
+Primary + secondary treebanks, branch holdout & 0.0071 & 0.0076 \\
+Primary + secondary, top five lemmas removed & 0.0028 & 0.0027 \\
+\bottomrule
+\end{tabularx}
+\caption{Branch-holdout log-loss gain over the treebank/branch climate baseline in the UD pilot. Positive values mean that the other narrowed diagnostic improved held-out prediction.}
+\label{tab:ud-pilot-aggregate}
+\end{table}
+
+Table~\ref{tab:ud-pilot-aggregate} shows a stable primary-treebank branch signal: both narrowed diagnostics remain positive after top-lemma exclusion. The broader primary+secondary result is weaker, and neither target clears the threshold once the top five lemmas per treebank are removed. The stronger projectibility claim fails at the next rung. Treebank holdout is weak: \texttt{acl} is negative or near zero in all variants, and non-passive \texttt{aux} is only weakly positive when secondary treebanks are included. On the verdict ladder, the result is descriptive compression in an annotation scheme rather than stabilized fusion.
+
+The branch decomposition explains why. \texttt{acl} is threshold-robust in Hellenic, Indo-Aryan, and Romance; Germanic is negative, Slavic is flat, and Latin is top-lemma-sensitive. Non-passive \texttt{aux} is broader, with threshold-robust positive folds in Indo-Aryan, Romance, and Slavic, but Germanic is negative and Latin is negligible. Indo-Aryan is still high leverage after adding Urdu: the primary branch has only 304 lemma rows and a top-10 participial-lemma share of 0.779.
+
+The row audit matters as much as the aggregate model. Table~\ref{tab:ud-audit-cases} reports the cases checked against the token-level packet. The audit doesn't add a new inferential sample; it identifies what the model is learning.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.22\linewidth}XX@{}}
+\toprule
+Audit case & Row pattern & Consequence \\
+\midrule
+Indo-Aryan positive & Hindi and Urdu rows for top light-verb lemmas supply both \texttt{acl} and non-passive \texttt{aux} evidence. & The branch signal is real enough to inspect, but it's high-leverage and light-verb dominated. \\
+Germanic negative & German has clean \texttt{acl} participles and ordinary \textit{haben}-perfect rows. & The negative fold is transport failure, not absence of either diagnostic. \\
+Tamil secondary fold & Tamil \texttt{VerbForm=Part} rows cover \texttt{acl}, auxiliary-linked serial or compound predicates, and \texttt{UPOS=ADJ}/\texttt{amod}. & The Dravidian fold is a channel-mixing warning, not a typological counterexample. \\
+Latin sensitivity & Latin has broad \texttt{acl} evidence, but sampled auxiliary-linked rows are top-lemma and passive-overlap heavy. & Top-lemma exclusion should weaken the Latin contribution, as it does. \\
+Hellenic split & PROIEL supplies ordinary \texttt{acl} rows; Perseus audit rows often carry copular/adjectival overlap. & Hellenic is a treebank-profile result, not a homogeneous confirmation. \\
+\bottomrule
+\end{tabularx}
+\caption{Targeted token audit for the narrow UD pilot. Full row IDs and source sentences are in \texttt{data/ud\_morphome\_audit\_examples.md}.}
+\label{tab:ud-audit-cases}
+\end{table}
+
+The denominator profile gives the same warning in aggregate. Germanic has enough data and positive raw \texttt{acl}/auxiliary overlap, so its negative branch-fold result isn't a sparse-data artifact. The cross-diagnostic relation learned elsewhere simply doesn't transport into Germanic after climate controls. Slavic is internally split: Czech has the auxiliary channel and Russian mostly lacks it. Hellenic has a low primary non-passive auxiliary channel and sharply different \texttt{acl} rates across the Ancient Greek treebanks. Romance and Latin shouldn't be merged: Romance supports the auxiliary result, while Latin is weak for auxiliary and top-lemma-sensitive for \texttt{acl}.
+
+The pilot cashes out the paper's distinction. \enquote{Past participle} is a recognized fusion in the descriptive tradition, and the UD data shows useful within-branch compression for some diagnostics. It doesn't yet show the cross-treebank projectibility needed for stabilized fusion. The negative rung isn't an embarrassment for the criterion; it's the criterion doing its work. A label earns the stronger whole-claim only when it survives the design checks that this pilot makes explicit.
+
+Three observations survive the more cautious framing.
+
+The first is adjacency without containment. Where the English cluster has fractured, the lenses remain related but are no longer contained in a single morphological form. The $\adj$ relation does the work that fusion did in English.
+
+The second is that the seam inventory has to be fixed before coding. Aspect, voice, non-finiteness, and the participle/adjective boundary are independently motivated. If a language forces an additional lens, the paper should say whether that lens was independently motivated or introduced after seeing the case.
+
+The third is that projectibility has to be measured, not asserted. In English, the label \enquote{past participle} successfully predicts distribution across many diagnostics. In Greek, the same projection breaks much earlier. The framework predicts that such decay should track independently named mechanisms, but the responsible claim here is methodological until the family-stratified matrix is coded.
+
+\section{Predecessors and contribution}
+\label{sec:predecessors}
+
+The framework's predecessors aren't simple-tree grammars, and they aren't only grammatical frameworks. On the formal side, Fine's pluralist theory of part is the obvious philosophical comparator \citep{fine2010part}. On the linguistic side, morphome theory is the primary home of the English-participle problem \citep{aronoff1994morphology,maiden2021morphome}. Constraint-based grammar also matters, because by the early 1980s formal syntax had moved decisively away from undifferentiated phrase-structure rules. Three traditions deserve full credit before any contribution claim survives.
+
+\subsection{GPSG: dominance, precedence, and feature-instantiation principles}
+
+\textcite{gazdar1985} separates immediate dominance (ID) from linear precedence (LP). An ID rule states that a parent category immediately dominates an unordered multiset of children; LP statements then impose order on the children of any local tree the ID rule licenses. Feature-instantiation principles (the Head Feature Convention, Foot Feature Principle, Control Agreement Principle) constrain how features distribute over local trees.
+
+ID supplies local componenthood; LP supplies ordering; feature principles supply non-mereological dependencies. In the relation-typology terms of \S\ref{sec:relations}, GPSG already refuses to collapse parthood into selection, ordering, and feature inheritance. The typed-mereology proposal isn't introducing the relation-typing impulse; it's generalizing it.
+
+\subsection{HPSG: signs as typed feature structures}
+
+\textcite{pollard1994} take a further step. The basic objects aren't bare tree nodes but typed feature structures (signs) that bundle phonological, syntactic, semantic, and pragmatic information. A phrase has DTRS and HEAD-DTR; valence requirements (SUBJ, SPR, COMPS) license selection; type inheritance organizes phrase types in a hierarchy; structure sharing expresses token identity of feature values; SLASH percolation handles nonlocal dependencies.
+
+HPSG keeps childhood, feature paths, type inheritance, valence selection, structure sharing, and SLASH propagation separate. None collapses into the others. The relation typology in \S\ref{sec:relations} is doing the same kind of work HPSG has done for decades; the framework's debt to HPSG should be acknowledged rather than understated.
+
+\subsection{SBCG: constructions as typed licensing objects}
+
+\textcite{sag2012sign} extends HPSG by promoting constructions to first-class typed licensing objects. Phrase types, idioms, argument-structure patterns, and filler-gap dependencies are all licensed by constructions whose constraints span phonology, syntax, semantics, pragmatics, and context. SBCG combines HPSG's typed feature-structural architecture with construction-grammar's language-specific form-meaning pairings. As with HPSG, the architecture is intrinsically multi-relational: constructional licensing isn't parthood, type inheritance isn't parthood, and feature paths aren't parthood. Usage-based variants \citep{bybee2010,bybee2001} also supply stabilizing mechanisms (entrenchment, frequency-driven routinization) that aren't parthood relations either.
+
+\subsection{What the framework adds}
+
+If GPSG, HPSG, and SBCG already distinguish relation types, what does the typed-mereology proposal contribute? Not relation-typing by itself; that would be derivative. If morphome theory already names the English participle bundle, what does this paper add? Not the discovery of the morphome either. The contribution is a projectibility criterion for morphomic unithood.
+
+GPSG, HPSG, SBCG, and Bonami's periphrasis account specify formal admissibility: which signs, local trees, constructions, or paradigm-cell exponents the grammar licenses \citep{bonami2015periphrasis}. Morphome theory supplies the right empirical problem: some morphological distributions are autonomous, systematic, and diachronically resilient.
+
+This framework asks when such a distribution is merely formal, when recognized by a label or practice, and when stabilized enough to support projection. Boyd-style HPC mechanisms supply the causal side of that question; the held-out diagnostic test supplies the empirical side.
+
+The typed mereology adds one constraint that a flat diagnostic matrix lacks. Candidate bundles have to be sorted before modelling: the relata have to be compatible bearers, the lens-specific coordinates need a join, and conflict in a typed coordinate blocks fusion rather than becoming just another low correlation. The same apparatus then separates three outcomes that a matrix by itself tends to conflate: incoherent cross-sort sums, formal-but-unprojectible joins, and stabilized wholes. If this constraint does no work in a later version, the mereology should be demoted to scaffolding; the present version has to meet that standard.
+
+Haspelmath's comparative concepts and Croft's radical construction grammar are aligned with the framework's lens-relativity and case-by-case stance \citep{haspelmath2010,croft2001}. The typed view sits closest to Haspelmath's formulation, with the lenses identifying which mechanism profiles each comparative concept tracks. Prototype and family-resemblance accounts \citep{aarts2007} capture graded membership but don't distinguish formal, recognized, and stabilized fusion.
+
+\subsection{What would falsify the typed view}
+
+The framework gives general constraints rather than sharp empirical predictions, but each constraint is non-trivial.
+
+First, where a stabilized fusion exists, it supports projections that its parts considered separately don't. If a factored model predicts held-out diagnostics as well as the bundled model, the bundle is at most a recognized fusion, not a stabilized one.
+
+Second, where a cross-linguistic cluster fractures, the splits track the lenses the framework names (for the past-participle case: perfect marking, voice, modification structure, derivational adjacency) or independently motivated extensions of them. A counterexample would be a language in which the relevant functions are bundled and split in ways that no pre-specified lens or independently grounded extension can describe. Mere additional conditioning by animacy, evidentiality, agreement, stem class, or lexical aspect wouldn't refute the account by itself, but adding a new lens after seeing the case has to be marked as post-hoc.
+
+Third, where mechanistic adjacency is claimed, a named mechanism by which each side stabilizes the other has to be statable. If only one direction has a mechanism, the relation isn't mechanistic adjacency, and the framework has miscategorized it.
+
+Fourth, interrupted transmission is the natural test for the transmission story. Creoles and emergent sign languages should tend to fracture inherited or source-language bundles unless other mechanisms restabilize them. A stable perfect/passive participle bundle in such settings wouldn't refute stabilized fusion, but it'd count against the specific transmission story.
+
+These constraints distinguish the framework from the rivals above and supply tests under which it could be wrong.
+
+\section{Open questions and what this gets you}
+\label{sec:close}
+
+Four questions stay open.
+
+How large does the coded pilot have to be? The first defensible version probably needs a small family-stratified sample from Herce, not just the English/German/French/Greek exposition table.
+
+Which projection target matters most? This paper chooses analyst projection. Learner projection and diachronic persistence are related, but they require different evidence and can dissociate.
+
+How should interrupted transmission be tested? Creoles and emergent sign languages are the natural cases, but they need their own diagnostics rather than a casual analogy.
+
+How much formal apparatus belongs in the main text? The Lean development should remain supplementary until the projectibility measure settles the definitions.\footnote{Source: \url{https://github.com/BrettRey/linguistics-mereology/tree/master/formal/formalize_aristotle/RequestProject/TypedMereology.lean}. The formalization gives models for the axiom set and witnesses independence of the four lenses; it doesn't establish the empirical or homeostatic claims defended above.}
+
+The framework doesn't replace grammatical theories like HPSG or SBCG, nor does it relabel morphome theory. It says when an independently identified bundle is merely formally admissible, when merely recognized, and when stabilized enough to support projection. That distinction is what stabilized fusion is for.
+
+\clearpage
+\printbibliography
+
+\end{document}
