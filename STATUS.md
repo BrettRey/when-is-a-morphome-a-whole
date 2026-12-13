@@ -41,7 +41,7 @@ claim:
     projection better than its components considered separately, and when that
     predictive advantage is tied to independently identified stabilizing mechanisms.
     The English past participle (Aronoff's original morphome case) illustrates it.
-  provenance: from-abstract
+  provenance: drafted-from-abstract
   claim_updated: 2026-12-07
 ---
 
